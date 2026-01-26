@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="joints">
+
+    <!-- ========================= -->
+    <!-- Joint 1: Base → Link 1 -->
+    <!-- ========================= -->
+    <joint name="joint_1" type="revolute">
+
+      <!-- Parent and child links -->
+      <parent link="base_link"/>
+      <child link="link_1"/>
+
+      <!-- Joint pose relative to parent -->
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+
+      <!-- Rotation axis (Z axis) -->
+      <axis xyz="0 0 1"/>
+
+      <!-- Joint limits (radians) -->
+      <limit
+        lower="-3.1416"
+        upper="3.1416"
+        effort="10"
+        velocity="1.5"/>
+
+    </joint>
+
+  </xacro:macro>
+
+</robot>
