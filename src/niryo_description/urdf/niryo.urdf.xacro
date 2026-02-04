@@ -1,13 +1,15 @@
 <?xml version="1.0"?>
-<robot name="niryo_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+<robot name="niryo_ned2" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <!-- Include sub-files -->
   <xacro:include filename="$(find niryo_description)/urdf/materials.xacro"/>
   <xacro:include filename="$(find niryo_description)/urdf/links.xacro"/>
   <xacro:include filename="$(find niryo_description)/urdf/joints.xacro"/>
+  
 
   <!-- Call the macros -->
-  <xacro:links/>
-  <xacro:joints/>
+  <xacro:niryo_ned2_links/>
+  <xacro:niryo_ned2_joints/>
+
 
 </robot>

@@ -1,3 +1,5 @@
+print("🔥 DISPLAY LAUNCH FILE EXECUTED 🔥")
+
 from launch import LaunchDescription
 from launch_ros.actions import Node
 from launch.substitutions import Command
@@ -9,10 +11,10 @@ def generate_launch_description():
 
     pkg_path = get_package_share_directory('niryo_description')
     xacro_file = os.path.join(pkg_path, 'urdf', 'niryo.urdf.xacro')
-    rviz_file = os.path.join(pkg_path, 'rviz', 'robot.rviz')
+    #rviz_file = os.path.join(pkg_path, 'rviz', 'robot.rviz')
 
     robot_description = ParameterValue(
-        Command(['xacro', ' ', xacro_file]),
+        Command(['xacro ', xacro_file]),
         value_type=str
     )
 
@@ -35,6 +37,6 @@ def generate_launch_description():
             package='rviz2',
             executable='rviz2',
             output='screen',
-            arguments=['-d', rviz_file]
+          #  arguments=['-d', rviz_file]
         )
     ])

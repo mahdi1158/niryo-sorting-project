@@ -1,31 +1,93 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:macro name="joints">
+  <xacro:macro name="niryo_ned2_joints">
 
     <!-- ========================= -->
     <!-- Joint 1: Base → Link 1 -->
     <!-- ========================= -->
     <joint name="joint_1" type="revolute">
-
       <!-- Parent and child links -->
       <parent link="base_link"/>
       <child link="link_1"/>
-
       <!-- Joint pose relative to parent -->
-      <origin xyz="0 0 0.025" rpy="0 0 0"/>
-
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
       <!-- Rotation axis (Z axis) -->
       <axis xyz="0 0 1"/>
-
       <!-- Joint limits (radians) -->
       <limit
         lower="-3.1416"
         upper="3.1416"
-        effort="10"
+        effort="20"
         velocity="1.5"/>
-
     </joint>
+
+    <!-- =============================== -->
+    <!-- Joint 2: Shoulder pitch (Y)    -->
+    <!-- =============================== -->
+    <joint name="joint_2" type="revolute">
+      <parent link="link_1"/>
+      <child  link="link_2"/>
+      <origin xyz="0 0 0.24" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-1.57" upper="1.57" effort="20" velocity="1.5"/>
+    </joint>
+
+
+    <!-- =============================== -->
+    <!-- Joint 3: Elbow pitch (Y)       -->
+    <!-- =============================== -->
+    <joint name="joint_3" type="revolute">
+      <parent link="link_2"/>
+      <child  link="link_3"/>
+      <origin xyz="0 0 0.36" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-2.0" upper="2.0" effort="15" velocity="1.5"/>
+    </joint>
+
+    <!-- =============================== -->
+    <!-- Joint 4: Wrist roll (X)        -->
+    <!-- =============================== -->
+    <joint name="joint_4" type="revolute">
+      <parent link="link_3"/>
+      <child  link="link_4"/>
+      <origin xyz="0 0 0.32" rpy="0 0 0"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="-3.1416" upper="3.1416" effort="10" velocity="2.0"/>
+    </joint>
+
+    <!-- =============================== -->
+    <!-- Joint 5: Wrist pitch (Y)       -->
+    <!-- =============================== -->
+    <joint name="joint_5" type="revolute">
+      <parent link="link_4"/>
+      <child  link="link_5"/>
+      <origin xyz="0 0 0.16" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-2.0" upper="2.0" effort="10" velocity="2.0"/>
+    </joint>
+
+    <!-- =============================== -->
+    <!-- Joint 6: Wrist yaw (Z)         -->
+    <!-- =============================== -->
+    <joint name="joint_6" type="revolute">
+      <parent link="link_5"/>
+      <child  link="link_6"/>
+      <origin xyz="0 0 0.12" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-3.1416" upper="3.1416" effort="8" velocity="2.5"/>
+    </joint>
+
+    <!-- =============================== -->
+    <!-- Tool flange (fixed)            -->
+    <!-- =============================== -->
+    <joint name="tool0_fixed" type="fixed">
+      <parent link="link_6"/>
+      <child  link="tool0"/>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+    </joint>
+
+
 
   </xacro:macro>
 

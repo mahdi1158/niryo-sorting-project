@@ -4,15 +4,15 @@
   <!-- ===================== -->
   <!-- Base link (world root) -->
   <!-- ===================== -->
-  <xacro:macro name="links">
+  <xacro:macro name="niryo_ned2_links">
 
     <!-- Base link -->
     <link name="base_link">
       <visual>
         <geometry>
-          <cylinder radius="10" length="5"/>
+          <cylinder radius="0.09" length="0.05"/>
         </geometry>
-        <material name="white"/>
+        <material name="gray"/>
       </visual>
     </link>
 
@@ -22,13 +22,91 @@
     <!-- ================= -->
     <link name="link_1">
       <visual>
-        <origin xyz="0 0 0.15" rpy="0 0 0"/>
+        <origin xyz="0 0 0.12" rpy="0 0 0"/>
         <geometry>
-          <cylinder radius="0.03" length="0.3"/>
+          <cylinder radius="0.04" length="0.24"/>
         </geometry>
         <material name="blue"/>
       </visual>
     </link>
+
+    <!-- =============================== -->
+    <!-- Link 2 (upper arm)              -->
+    <!-- =============================== -->
+    <link name="link_2">
+      <visual>
+        <origin xyz="0 0 0.18"/>
+        <geometry>
+          <box size="0.06 0.06 0.36"/>
+        </geometry>
+        <material name="gray"/>
+      </visual>
+    </link>
+
+    <!-- =============================== -->
+    <!-- Link 3 (forearm)                -->
+    <!-- =============================== -->
+    <link name="link_3">
+      <visual>
+        <origin xyz="0 0 0.16"/>
+        <geometry>
+          <box size="0.05 0.05 0.32"/>
+        </geometry>
+        <material name="blue"/>
+      </visual>
+    </link>
+
+    <!-- =============================== -->
+    <!-- Link 4 (wrist 1)                -->
+    <!-- =============================== -->
+    <link name="link_4">
+      <visual>
+        <origin xyz="0 0 0.08"/>
+        <geometry>
+          <cylinder radius="0.03" length="0.16"/>
+        </geometry>
+        <material name="gray"/>
+      </visual>
+    </link>
+
+    <!-- =============================== -->
+    <!-- Link 5 (wrist 2)                -->
+    <!-- =============================== -->
+    <link name="link_5">
+      <visual>
+        <origin xyz="0 0 0.06"/>
+        <geometry>
+          <cylinder radius="0.025" length="0.12"/>
+        </geometry>
+        <material name="blue"/>
+      </visual>
+    </link>
+
+    <!-- =============================== -->
+    <!-- Link 6 (tool flange)            -->
+    <!-- =============================== -->
+    <link name="link_6">
+      <visual>
+        <geometry>
+          <cylinder radius="0.03" length="0.04"/>
+        </geometry>
+        <material name="gray"/>
+      </visual>
+    </link>
+
+    <!-- =============================== -->
+    <!-- Tool frame                     -->
+    <!-- =============================== -->
+    <link name="tool0"/>
+
+
+
+
+
+
+
+
+
 
 
   </xacro:macro>

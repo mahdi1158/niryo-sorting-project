@@ -1,16 +1,34 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <material name="black">
-    <color rgba="0.1 0.1 0.1 1.0"/>
+  <!-- Gray material -->
+  <material name="gray">
+    <color rgba="0.6 0.6 0.6 1.0"/>
   </material>
 
-  <material name="white">
-    <color rgba="0.9 0.9 0.9 1.0"/>
-  </material>
-
+  <!-- Blue material -->
   <material name="blue">
-    <color rgba="0.2 0.2 0.8 1.0"/>
+    <color rgba="0.0 0.0 1.0 1.0"/>
+  </material>
+
+  <!-- Red material -->
+  <material name="red">
+    <color rgba="1.0 0.0 0.0 1.0"/>
+  </material>
+
+  <!-- Green material -->
+  <material name="green">
+    <color rgba="0.0 1.0 0.0 1.0"/>
+  </material>
+
+  <!-- Yellow material -->
+  <material name="yellow">
+    <color rgba="1.0 1.0 0.0 1.0"/>
+  </material>
+
+  <!-- Optional: Transparent material -->
+  <material name="transparent">
+    <color rgba="0.8 0.8 0.8 0.3"/>
   </material>
 
 </robot>
