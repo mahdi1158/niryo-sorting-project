@@ -1,11 +1,14 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- Gazebo ROS2 Control plugin -->
-  <gazebo>
+  <gazebo reference="base_link">
     <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <ros>
+        <namespace>/niryo</namespace>
+      </ros>
       <robot_param>robot_description</robot_param>
       <robot_param_node>robot_state_publisher</robot_param_node>
+      <update_rate>1000</update_rate>
     </plugin>
   </gazebo>
 
