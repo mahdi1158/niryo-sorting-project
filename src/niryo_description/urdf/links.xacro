@@ -11,7 +11,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="-${PI/2}  0 0"/>
         <geometry>
-          <mesh filename="package://niryo_description/meshes/niryo_ned2/base_link.stl"/>
+          <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/base_link.stl"/>
         </geometry>
         <material name="blue"></material>
       </visual>
@@ -40,7 +40,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="0 0 ${-PI/2}"/>
         <geometry>
-          <mesh filename="package://niryo_description/meshes/niryo_ned2/shoulder_link.stl"/>
+          <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/shoulder_link.stl"/>
         </geometry>
         <material name="blue"></material>
       </visual>
@@ -67,7 +67,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="0 ${PI} 0"/>
         <geometry>
-          <mesh filename="package://niryo_description/meshes/niryo_ned2/arm_link.stl"/>
+          <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/arm_link.stl"/>
         </geometry>
         <material name="blue"></material>
       </visual>
@@ -94,7 +94,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="0 ${PI} ${-PI/2}"/>
         <geometry>
-          <mesh filename="package://niryo_description/meshes/niryo_ned2/elbow_link.stl"/>
+          <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/elbow_link.stl"/>
         </geometry>
         <material name="blue"></material>
       </visual>
@@ -121,7 +121,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="0 0 ${-PI/2}"/>
         <geometry>
-           <mesh filename="package://niryo_description/meshes/niryo_ned2/forearm_link.stl"/>
+           <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/forearm_link.stl"/>
         </geometry>
         <material name="blue"></material>
       </visual>
@@ -148,7 +148,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="0 0 ${-PI/2}"/>
         <geometry>
-          <mesh filename="package://niryo_description/meshes/niryo_ned2/wrist_link.stl"/>
+          <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/wrist_link.stl"/>
         </geometry>
         <material name="blue"></material>
       </visual>
@@ -176,7 +176,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="0 0 ${-PI/2}"/>
         <geometry>
-          <mesh filename="package://niryo_description/meshes/niryo_ned2/hand_link.stl"/>
+          <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/hand_link.stl"/>
         </geometry>
         <material name="blue"></material>
       </visual>

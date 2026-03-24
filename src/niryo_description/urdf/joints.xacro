@@ -3,8 +3,18 @@
 
   <xacro:macro name="niryo_ned2_joints">
 
+    <!-- World link (invisible reference frame) -->
+    <link name="world"/>
+
+    <!-- Fixed joint from world to robot base -->
+    <joint name="world_to_base" type="fixed">
+      <parent link="world"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
     <!-- ========================= -->
-    <!-- Joint 1: Base :base rotation (type = revolte )→ Link 1 -->
+    <!-- Joint 1: Base rotation (Z) -->
     <!-- ========================= -->
     <joint name="joint_1" type="revolute">
       <!-- Parent and child links -->
@@ -20,7 +30,7 @@
         upper="${(limit_up_shoulder_rotation - safety_pos_margin) * deg_to_rad}"
         effort="10.0"
         velocity="10.0"/>
-        <dynamics damping="0.7" friction="0.1"/>
+      <dynamics damping="0.7" friction="0.1"/>
     </joint>
 
     <!-- =============================== -->
@@ -36,7 +46,6 @@
       <dynamics damping="0.7" friction="0.1"/>
     </joint>
 
-
     <!-- =============================== -->
     <!-- Joint 3: Elbow pitch (Y)       -->
     <!-- =============================== -->
@@ -48,7 +57,6 @@
       <limit effort="7.0" velocity="8.0" lower="${(limit_low_elbow_rotation + safety_pos_margin) * deg_to_rad}"
                upper="${(limit_up_elbow_rotation - safety_pos_margin) * deg_to_rad}"/>
       <dynamics damping="0.6" friction="0.08"/>
-
     </joint>
 
     <!-- =============================== -->
@@ -98,8 +106,6 @@
       <child  link="tool0"/>
       <origin xyz="0 0 ${distance_hand_tool}" rpy="${PI} -${PI/2} 0"/>
     </joint>
-
-
 
   </xacro:macro>
 

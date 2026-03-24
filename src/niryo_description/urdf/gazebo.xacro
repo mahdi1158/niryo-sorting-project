@@ -1,15 +1,73 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+  <!-- Gazebo-specific properties -->
+  
+  <!-- Gazebo reference for base_link -->
   <gazebo reference="base_link">
-    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
-      <ros>
-        <namespace>/niryo</namespace>
-      </ros>
-      <robot_param>robot_description</robot_param>
-      <robot_param_node>robot_state_publisher</robot_param_node>
-      <update_rate>1000</update_rate>
+    <material>Gazebo/Blue</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <!-- Gazebo reference for shoulder_link -->
+  <gazebo reference="shoulder_link">
+    <material>Gazebo/Orange</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <!-- Gazebo reference for arm_link -->
+  <gazebo reference="arm_link">
+    <material>Gazebo/Orange</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <!-- Gazebo reference for elbow_link -->
+  <gazebo reference="elbow_link">
+    <material>Gazebo/Orange</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <!-- Gazebo reference for forearm_link -->
+  <gazebo reference="forearm_link">
+    <material>Gazebo/Orange</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <!-- Gazebo reference for wrist_link -->
+  <gazebo reference="wrist_link">
+    <material>Gazebo/Orange</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <!-- Gazebo reference for hand_link -->
+  <gazebo reference="hand_link">
+    <material>Gazebo/Orange</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <!-- Gazebo ROS2 Control Plugin -->
+<!-- Gazebo ros2_control Plugin -->
+  <gazebo>
+    <plugin
+        filename="libgz_ros2_control-system.so"
+        name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find niryo_description)/config/controllers.yaml</parameters>
     </plugin>
   </gazebo>
+
 
 </robot>
