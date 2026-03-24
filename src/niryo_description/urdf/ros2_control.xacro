@@ -1,45 +1,64 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
 
-  <ros2_control name="NiryoNed2System" type="system">
+  <!-- ============================= -->
+  <!-- ros2_control configuration   -->
+  <!-- ============================= -->
 
-    <!-- ===== Hardware interface ===== -->
+  <ros2_control name="GazeboSimSystem" type="system">
+
     <hardware>
-      <!-- Gazebo simulation -->
-      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
     </hardware>
 
-    <!-- ===== Joint interfaces ===== -->
+    <!-- ============================= -->
+    <!-- Joint 1 -->
+    <!-- ============================= -->
     <joint name="joint_1">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
 
+    <!-- ============================= -->
+    <!-- Joint 2 -->
+    <!-- ============================= -->
     <joint name="joint_2">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
 
+    <!-- ============================= -->
+    <!-- Joint 3 -->
+    <!-- ============================= -->
     <joint name="joint_3">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
 
+    <!-- ============================= -->
+    <!-- Joint 4 -->
+    <!-- ============================= -->
     <joint name="joint_4">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
 
+    <!-- ============================= -->
+    <!-- Joint 5 -->
+    <!-- ============================= -->
     <joint name="joint_5">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
 
+    <!-- ============================= -->
+    <!-- Joint 6 -->
+    <!-- ============================= -->
     <joint name="joint_6">
       <command_interface name="position"/>
       <state_interface name="position"/>

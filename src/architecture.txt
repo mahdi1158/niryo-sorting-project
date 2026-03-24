@@ -1,0 +1,53 @@
+niryo_vision  →  niryo_ai  →  niryo_decision  →  (MoveIt / Real Robot)
+
+Data flow:
+Image (sensor_msgs/Image)
+        ↓
+Anomaly Score (Float32)
+        ↓
+Classification (String)
+        ↓
+Robot Action
+
+
+🚀 STEP 5 — Important: Make ROS Use This Python
+
+When running nodes, you must:
+
+source venv/bin/activate
+source install/setup.bash
+
+
+Order matters:
+
+activate venv
+
+source ROS workspace
+
+
+
+
+
+        (FAKE CAMERA)
+    dummy_camera.py
+           │
+           ▼
+   /camera/image_raw
+           │
+           ▼
+      vision_node
+           │
+           ▼
+   /niryo/image_raw
+           │
+           ▼
+   simulated_ai_node (or real AI)
+           │
+           ▼
+ /niryo/classification
+           │
+           ▼
+    decision_node
+           │
+           ▼
+   (SIMULATED ROBOT ACTIONS)

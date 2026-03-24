@@ -1,0 +1,12 @@
+# ---------------- AI PARAMETERS ---------------- #
+model_file: "bottle_resnet18_2.pth"
+threshold: 0.0123  # anomaly threshold
+
+# ---------------- ROBOT PARAMETERS ---------------- #
+robot_ip: "192.168.1.100"
+
+# Pick and place joint positions (6 joints)
+pick_position: [0.0, -0.5, 0.3, 0.0, 0.0, 0.0]
+normal_bin_position: [0.5, -0.3, 0.5, 0.0, 0.0, 0.0]
+defect_bin_position: [-0.5, -0.3, 0.5, 0.0, 0.0, 0.0]
+home_position: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
