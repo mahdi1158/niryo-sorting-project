@@ -51,20 +51,18 @@ def generate_launch_description():
     print("\n=== Final parameter structure ===")
     print(f"ompl_planning_yaml keys: {ompl_planning_yaml.keys() if ompl_planning_yaml else 'EMPTY'}")
     
-    # Move group parameters
-    move_group_params = [
-        robot_description,
-        robot_description_semantic,
-        {'robot_description_kinematics': kinematics_yaml},
-        ompl_planning_yaml,
-        moveit_controllers,
-        {
-            'publish_planning_scene': True,
-            'publish_geometry_updates': True,
-            'publish_state_updates': True,
-            'publish_transforms_updates': True,
-        }
-    ]
+    # Merge all parameters into a single dictionary
+    move_group_params = {
+        **robot_description,
+        **robot_description_semantic,
+        'robot_description_kinematics': kinematics_yaml,
+        **ompl_planning_yaml,
+        **moveit_controllers,
+        'publish_planning_scene': True,
+        'publish_geometry_updates': True,
+        'publish_state_updates': True,
+        'publish_transforms_updates': True,
+    }
     
     # Nodes
     robot_state_publisher = Node(
@@ -78,7 +76,7 @@ def generate_launch_description():
         package='moveit_ros_move_group',
         executable='move_group',
         output='screen',
-        parameters=move_group_params,
+        parameters=[move_group_params],
     )
     
     rviz = Node(

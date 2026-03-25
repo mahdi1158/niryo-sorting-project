@@ -1,0 +1,37 @@
+┌─────────────────┐
+│   Your Code     │  (sends trajectory)
+│   or MoveIt     │
+└────────┬────────┘
+         │
+         ▼
+┌──────────────────────────┐
+│  joint_trajectory_       │ ◄── Executes trajectories
+│  controller              │
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  controller_manager      │ ◄── Routes commands
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  gazebo_ros2_control     │ ◄── Simulates motors
+│  (GazeboSystem)          │
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  Gazebo Physics Engine   │ ◄── Moves robot in 3D
+└──────────┬───────────────┘
+           │
+           ▼ (publishes joint states)
+┌──────────────────────────┐
+│  joint_state_            │ ◄── Publishes /joint_states
+│  broadcaster             │
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│  robot_state_publisher   │ ◄── Publishes TF transforms
+└──────────────────────────┘
