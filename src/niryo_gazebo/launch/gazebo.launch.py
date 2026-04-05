@@ -13,7 +13,7 @@ from ament_index_python.packages import get_package_share_directory
 def generate_launch_description():
 
     gazebo_pkg      = get_package_share_directory('niryo_gazebo')
-    description_pkg = get_package_share_directory('niryo_ned_description')
+    description_pkg = get_package_share_directory('niryo_description')
 
     world_file   = os.path.join(gazebo_pkg, 'worlds', 'sorting_world.sdf')
     gz_urdf_file = os.path.join(gazebo_pkg, 'urdf', 'niryo_ned2_gz.urdf.xacro')
