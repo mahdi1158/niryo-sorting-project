@@ -4,8 +4,10 @@
   <name>niryo_tools</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="mahdi@todo.todo">mahdi</maintainer>
-  <license>Apache-2.0</license>
+  <maintainer email="zidane@todo.todo">zidane</maintainer>
+  <license>TODO: License declaration</license>
+
+  <depend>rclpy</depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
