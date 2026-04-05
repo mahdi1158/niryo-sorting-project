@@ -9,11 +9,7 @@
     <!-- Base link -->
     <link name="base_link">
       <visual>
-<<<<<<< HEAD
-        <origin xyz="0 0 0" rpy="${-PI/2} 0 0"/>
-=======
         <origin xyz="0 0 0" rpy="-${PI/2}  0 0"/>
->>>>>>> aa303dfd513000502e071221fcd452fff63e80fc
         <geometry>
           <mesh filename="file://$(find niryo_description)/meshes/niryo_ned2/base_link.stl"/>
         </geometry>
