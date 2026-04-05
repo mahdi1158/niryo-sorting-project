@@ -15,7 +15,7 @@ def generate_launch_description():
     urdf_file = os.path.join(
         description_pkg,
         'urdf',
-        'niryo.urdf.xacro'
+        'niryo_ned2.urdf.xacro'
     )
 
     robot_description = ParameterValue(
@@ -31,7 +31,7 @@ def generate_launch_description():
     )
 
     gz_sim = ExecuteProcess(
-        cmd=['gz', 'sim', '-r', 'empty.sdf'],
+        cmd=['gz', 'sim', '-r', 'empty.world'],
         output='screen'
     )
 
