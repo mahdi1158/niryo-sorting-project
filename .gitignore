@@ -15,3 +15,4 @@ niryo_env/
 .idea/
 
 *.log
+github_token.txt

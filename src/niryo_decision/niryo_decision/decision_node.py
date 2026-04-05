@@ -18,8 +18,8 @@ class NiryoDecisionNode(Node):
         super().__init__('niryo_decision_node')
 
         # 🔥 CONFIG
-        self.use_robot = False  # 👉 CHANGE TO True when robot is available
-        self.robot_ip = "192.168.0.10"
+        self.use_robot = True  # 👉 CHANGE TO True when robot is available
+        self.robot_ip = "10.10.10.10"
 
         # Subscriber
         self.subscription = self.create_subscription(
@@ -38,8 +38,8 @@ class NiryoDecisionNode(Node):
                 self.robot.calibrate_auto()
 
                 # Define poses (UPDATE LATER)
-                self.home_pose = [0, 0, 0, 0, 0, 0]
-                self.pick_pose = [0.2, 0, 0.1, 0, 1.57, 0]
+                self.home_pose = [0, 0, 1, 0, 0, 0]
+                self.pick_pose = [0.2, 0, 1, 0, 1.57, 0]
                 self.place_normal_pose = [0.2, 0.2, 0.1, 0, 1.57, 0]
                 self.place_defect_pose = [0.2, -0.2, 0.1, 0, 1.57, 0]
 
